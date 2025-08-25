@@ -5,7 +5,7 @@ metadata:
   namespace: neuro-san-dev
   annotations:
     alb.ingress.kubernetes.io/backend-protocol-version: HTTP1
-    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-west-2:613076437200:certificate/4770e631-c40c-4ae2-84fa-fa6b0953c096
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-west-2:876092575456:certificate/93313357-74f2-4fb0-bf50-165034363b82
     alb.ingress.kubernetes.io/healthcheck-protocol: HTTP
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
     alb.ingress.kubernetes.io/load-balancer-name: neuro-san-dev
