@@ -1,23 +1,26 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: neuro-san-studio
-  namespace: argocd
+  name: neuro-san
+  namespace: neuro-san-dev
   labels:
-    app: neuro-san-studio
+    app: neuro-san
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: neuro-san-studio
+      app: neuro-san
   template:
     metadata:
       labels:
-        app: neuro-san-studio
+        app: neuro-san
     spec:
+      imagePullSecrets:
+      - name: ecr-secret
       containers:
       - name: neuro-san-studio
         image: 876092575456.dkr.ecr.us-west-2.amazonaws.com/neurosan_cognizant_sso:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 8080
           name: http

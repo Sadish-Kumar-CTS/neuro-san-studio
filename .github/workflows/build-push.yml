@@ -71,27 +71,6 @@ jobs:
           context: .
           file: ./deploy/Dockerfile
           push: true
-          tags: 876092575456.dkr.ecr.us-west-2.amazonaws.com/neurosan_cognizant_sso:${{ steps.set-vars.outputs.image_tag }}
+          tags: 876092575456.dkr.ecr.us-west-2.amazonaws.com/neurosan_cognizant_sso:latest
 
-  update-k8s-manifest:
-    needs: build-and-push
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Update image tag in kustomization.yaml
-        run: |
-          sed -i "s|newTag: .*|newTag: ${{ needs.build-and-push.outputs.image_tag }}|" k8s/kustomization.yaml
-
-      - name: Commit and push changes
-        run: |
-          git config user.name "GitHub Actions"
-          git config user.email "actions@github.com"
-          git add k8s/kustomization.yaml
-          git commit -m "Update image tag to ${{ needs.build-and-push.outputs.image_tag }}" || exit 0
-          git push
