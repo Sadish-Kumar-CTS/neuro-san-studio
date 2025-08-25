@@ -19,8 +19,7 @@ spec:
       - name: ecr-secret
       containers:
       - name: neuro-san-studio
-        image: 876092575456.dkr.ecr.us-west-2.amazonaws.com/neurosan_cognizant_sso:latest
-        imagePullPolicy: Always
+        image: 876092575456.dkr.ecr.us-west-2.amazonaws.com/neurosan_cognizant_sso:9aba9fe
         ports:
         - containerPort: 8080
           name: http
