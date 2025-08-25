@@ -1,26 +1,32 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: neuro-san-studio-ingress
-  namespace: argocd
+  name: neuro-san
+  namespace: neuro-san-dev
   annotations:
+    alb.ingress.kubernetes.io/backend-protocol-version: HTTP1
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-west-2:613076437200:certificate/4770e631-c40c-4ae2-84fa-fa6b0953c096
+    alb.ingress.kubernetes.io/healthcheck-protocol: HTTP
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/load-balancer-name: neuro-san-dev
     alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-3-2021-06
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
     alb.ingress.kubernetes.io/target-type: ip
-    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
-    alb.ingress.kubernetes.io/healthcheck-path: /
-    alb.ingress.kubernetes.io/healthcheck-interval-seconds: '30'
-    alb.ingress.kubernetes.io/healthcheck-timeout-seconds: '5'
-    alb.ingress.kubernetes.io/healthy-threshold-count: '2'
-    alb.ingress.kubernetes.io/unhealthy-threshold-count: '2'
+    kubernetes.io/ingress.class: alb
+    external-dns.alpha.kubernetes.io/hostname: neuro-san.dev.evolution.ml
+  labels:
+    app: neuro-san
 spec:
+  ingressClassName: alb
   rules:
-  - host: aea758d85dbba49d1a2b3e53d604a278-554826153.us-west-2.elb.amazonaws.com
+  - host: neuro-san.dev.evolution.ml
     http:
       paths:
       - path: /
         pathType: Prefix
         backend:
           service:
-            name: neuro-san-studio-service
+            name: neuro-san-svc
             port:
-              number: 80
+              number: 8080
